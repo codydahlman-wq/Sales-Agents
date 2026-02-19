@@ -17,6 +17,65 @@ class HubSpotClient:
     def __init__(self):
         self.client = HubSpot(access_token=os.environ["HUBSPOT_ACCESS_TOKEN"])
 
+    # --- Owner / team discovery ---
+
+    def get_owners(self) -> list[dict]:
+        """Fetch all HubSpot owners (sales reps, managers, etc.)."""
+        owners = []
+        after = None
+        while True:
+            kwargs = {"limit": 100, "archived": False}
+            if after:
+                kwargs["after"] = after
+            response = self.client.crm.owners.owners_api.get_page(**kwargs)
+            owners.extend([self._format_owner(o) for o in response.results])
+            paging = getattr(response, "paging", None)
+            after = paging.next.after if paging and paging.next else None
+            if not after:
+                break
+        return owners
+
+    def get_owner_by_email(self, email: str) -> dict | None:
+        """Find a HubSpot owner by email address."""
+        for owner in self.get_owners():
+            if owner["email"].lower() == email.lower():
+                return owner
+        return None
+
+    def get_owners_by_ids(self, owner_ids: list[str]) -> list[dict]:
+        """Return owner records for a specific list of owner IDs."""
+        id_set = {str(oid) for oid in owner_ids}
+        return [o for o in self.get_owners() if str(o["id"]) in id_set]
+
+    def get_team_members(self, manager_owner_id: str) -> list[dict]:
+        """Return owners who share a HubSpot team with the given manager, excluding the manager."""
+        owners = self.get_owners()
+        manager = next((o for o in owners if str(o["id"]) == str(manager_owner_id)), None)
+        if not manager:
+            return []
+        manager_team_ids = {t["id"] for t in manager.get("teams", [])}
+        if not manager_team_ids:
+            return []
+        return [
+            o for o in owners
+            if str(o["id"]) != str(manager_owner_id)
+            and any(t["id"] in manager_team_ids for t in o.get("teams", []))
+        ]
+
+    def _format_owner(self, owner) -> dict:
+        return {
+            "id": str(owner.id),
+            "email": owner.email or "",
+            "firstName": owner.first_name or "",
+            "lastName": owner.last_name or "",
+            "teams": [
+                {"id": str(t.id), "name": t.name, "primary": getattr(t, "primary", False)}
+                for t in (owner.teams or [])
+            ],
+        }
+
+    # --- Deal data ---
+
     def get_open_deals(self, owner_id: str) -> list[dict]:
         """Fetch all open deals owned by the given HubSpot owner."""
         filter_groups = [{
