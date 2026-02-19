@@ -15,6 +15,7 @@ from jinja2 import Environment, FileSystemLoader
 from mock_data import (
     OPEN_DEALS, NEW_DEALS, DEAL_CONTACTS, DEAL_NOTES,
     MEETINGS_PAST_WEEK, GLEAN_RESULTS, PIPELINE_STAGES,
+    GONG_CALLS, GMAIL_THREADS,
 )
 
 logging.basicConfig(level=logging.INFO, format="%(asctime)s [%(levelname)s] %(message)s")
@@ -65,6 +66,8 @@ def build_deal_briefings(deals, meetings, stages):
         contacts = DEAL_CONTACTS.get(deal["id"], [])
         notes = DEAL_NOTES.get(deal["id"], [])
         glean_results = GLEAN_RESULTS.get(deal["id"], [])
+        gong_calls = GONG_CALLS.get(deal["id"], [])
+        email_threads = GMAIL_THREADS.get(deal["id"], [])
 
         # Match meetings to deal contacts
         contact_emails = {c["email"].lower() for c in contacts if c.get("email")}
@@ -75,8 +78,8 @@ def build_deal_briefings(deals, meetings, stages):
 
         # Recommended actions based on stage
         recommended = STAGE_PLAYBOOK.get(deal["stage"], DEFAULT_ACTIONS)[:]
-        if not related_meetings:
-            recommended.insert(0, "No meetings this week — schedule a touchpoint ASAP")
+        if not related_meetings and not gong_calls:
+            recommended.insert(0, "No meetings or calls this week — schedule a touchpoint ASAP")
         if not notes:
             recommended.append("Update CRM with latest deal status and next steps")
 
@@ -89,6 +92,8 @@ def build_deal_briefings(deals, meetings, stages):
             "next_step": deal.get("next_step", ""),
             "contacts": contacts,
             "meetings": related_meetings,
+            "gong_calls": gong_calls,
+            "email_threads": email_threads,
             "notes": notes,
             "glean_results": glean_results[:3],
             "recommended_actions": recommended,
@@ -118,7 +123,7 @@ def build_agenda(briefings, new_deals):
         })
         minute += 4
 
-    stale = [b for b in briefings if not b["meetings"] and b not in top_deals]
+    stale = [b for b in briefings if not b["meetings"] and not b.get("gong_calls") and b not in top_deals]
     if stale:
         items.append({
             "time": f"0:{minute:02d}–0:{minute + 4:02d}",

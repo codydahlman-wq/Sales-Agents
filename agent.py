@@ -8,6 +8,8 @@ from jinja2 import Environment, FileSystemLoader
 
 from integrations.hubspot_client import HubSpotClient
 from integrations.google_calendar_client import GoogleCalendarClient
+from integrations.gmail_client import GmailClient
+from integrations.gong_client import GongClient
 from integrations.glean_client import GleanClient
 from integrations.slack_client import SlackClient
 
@@ -50,8 +52,8 @@ DEFAULT_ACTIONS = [
 
 
 class WeeklyAEPrepAgent:
-    """Collects data from HubSpot, Google Calendar, Glean, and publishes a
-    Slack canvas with a structured 1:1 prep briefing."""
+    """Collects data from HubSpot, Google Calendar, Gmail, Gong, Glean, and
+    publishes a Slack canvas with a structured 1:1 prep briefing."""
 
     def __init__(self, ae_name: str, hubspot_owner_id: str, slack_channel_id: str):
         self.ae_name = ae_name
@@ -62,6 +64,19 @@ class WeeklyAEPrepAgent:
         self.calendar = GoogleCalendarClient()
         self.glean = GleanClient()
         self.slack = SlackClient()
+
+        # Optional integrations — gracefully disabled if credentials are absent.
+        try:
+            self.gmail: GmailClient | None = GmailClient()
+        except Exception as e:
+            logger.warning("Gmail integration unavailable: %s", e)
+            self.gmail = None
+
+        try:
+            self.gong: GongClient | None = GongClient()
+        except Exception as e:
+            logger.warning("Gong integration unavailable: %s", e)
+            self.gong = None
 
         self.jinja = Environment(
             loader=FileSystemLoader(os.path.join(os.path.dirname(__file__), "templates")),
@@ -76,10 +91,11 @@ class WeeklyAEPrepAgent:
         open_deals = self._fetch_open_deals()
         new_deals = self._fetch_new_deals()
         meetings = self._fetch_meetings()
+        gong_calls = self._fetch_gong_calls()
         pipeline_stages = self._fetch_pipeline_stages(open_deals)
 
         # 2. Build deal-by-deal briefings
-        deal_briefings = self._build_deal_briefings(open_deals, meetings, pipeline_stages)
+        deal_briefings = self._build_deal_briefings(open_deals, meetings, gong_calls, pipeline_stages)
 
         # 3. Compute summary metrics
         total_value = sum(float(d.get("amount") or 0) for d in open_deals)
@@ -158,6 +174,16 @@ class WeeklyAEPrepAgent:
             logger.error("Failed to fetch meetings: %s", e)
             return []
 
+    def _fetch_gong_calls(self) -> list[dict]:
+        if self.gong is None:
+            return []
+        logger.info("Fetching call activity from Gong...")
+        try:
+            return self.gong.get_calls_past_week()
+        except Exception as e:
+            logger.error("Failed to fetch Gong calls: %s", e)
+            return []
+
     def _fetch_pipeline_stages(self, deals: list[dict]) -> dict[str, dict]:
         pipeline_ids = {d.get("pipeline", "default") for d in deals}
         stages: dict[str, dict] = {}
@@ -171,7 +197,7 @@ class WeeklyAEPrepAgent:
     # --- Briefing assembly ---
 
     def _build_deal_briefings(
-        self, deals: list[dict], meetings: list[dict], stages: dict[str, dict]
+        self, deals: list[dict], meetings: list[dict], gong_calls: list[dict], stages: dict[str, dict]
     ) -> list[dict]:
         briefings = []
         for deal in deals:
@@ -179,20 +205,39 @@ class WeeklyAEPrepAgent:
             contacts = self._safe_call(self.hubspot.get_deal_contacts, deal["id"])
             notes = self._safe_call(self.hubspot.get_recent_notes, deal["id"])
 
-            # Match meetings to deal contacts
+            # Match meetings and Gong calls to deal contacts
             contact_emails = {c["email"].lower() for c in contacts if c.get("email")}
             related_meetings = [
                 m for m in meetings
                 if any(att.get("email", "").lower() in contact_emails for att in m.get("attendees", []))
             ]
+            related_calls = [
+                c for c in gong_calls
+                if any(p.get("email", "").lower() in contact_emails for p in c.get("parties", []))
+            ]
+
+            # Gmail threads with deal contacts
+            email_threads: list[dict] = []
+            if self.gmail is not None:
+                for email in list(contact_emails)[:3]:  # limit to 3 contacts to avoid rate limits
+                    threads = self._safe_call(self.gmail.get_threads_for_contact, email)
+                    email_threads.extend(threads)
+                # Deduplicate by thread id
+                seen: set[str] = set()
+                deduped: list[dict] = []
+                for t in email_threads:
+                    if t["id"] not in seen:
+                        seen.add(t["id"])
+                        deduped.append(t)
+                email_threads = deduped[:5]
 
             # Glean context
             glean_results = self._safe_call(self.glean.search_deal_intel, deal["name"])
 
             # Recommended actions based on stage
             recommended = STAGE_PLAYBOOK.get(deal["stage"], DEFAULT_ACTIONS)[:]
-            if not related_meetings:
-                recommended.insert(0, "No meetings this week — schedule a touchpoint ASAP")
+            if not related_meetings and not related_calls:
+                recommended.insert(0, "No meetings or calls this week — schedule a touchpoint ASAP")
             if not notes:
                 recommended.append("Update CRM with latest deal status and next steps")
 
@@ -205,6 +250,8 @@ class WeeklyAEPrepAgent:
                 "next_step": deal.get("next_step", ""),
                 "contacts": contacts,
                 "meetings": related_meetings,
+                "gong_calls": related_calls,
+                "email_threads": email_threads,
                 "notes": notes,
                 "glean_results": glean_results[:3],
                 "recommended_actions": recommended,
@@ -237,7 +284,7 @@ class WeeklyAEPrepAgent:
             minute += 4
 
         # Deals needing attention (no meetings, stale)
-        stale = [b for b in briefings if not b["meetings"] and b not in top_deals]
+        stale = [b for b in briefings if not b["meetings"] and not b.get("gong_calls") and b not in top_deals]
         if stale:
             items.append({
                 "time": f"0:{minute:02d}–0:{minute + 4:02d}",

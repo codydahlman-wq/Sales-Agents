@@ -1,5 +1,5 @@
 # Weekly 1:1 Prep: Adam Del Carlo
-**Week of February 17, 2026** | Generated 2026-02-17 21:20 UTC
+**Week of February 19, 2026** | Generated 2026-02-19 16:25 UTC
 
 ---
 
@@ -41,13 +41,13 @@
 ### Brightline Education — Classroom Tools
 - **Amount:** $38000
 - **Stage:** Appointment Scheduled
-- **Created:** 2026-02-12T21:20:21Z
+- **Created:** 2026-02-14T16:25:19Z
 - **Description:** K-12 district looking for classroom collaboration tools. 450 teachers.
 
 ### Redwood Logistics — Fleet Tracking
 - **Amount:** $29000
 - **Stage:** Appointment Scheduled
-- **Created:** 2026-02-15T21:20:21Z
+- **Created:** 2026-02-17T16:25:19Z
 - **Description:** Fleet tracking solution for 200 vehicles. Inbound from webinar.
 
 
@@ -59,7 +59,7 @@
 
 ### 1. Meridian Health Systems — Enterprise Platform — $185,000
 **Stage:** Decision Maker Bought-In (80% probability)
-**Close Date:** 2026-03-07T21:20:21Z
+**Close Date:** 2026-03-09T16:25:19Z
 
 **Key Contacts:**
 
@@ -71,17 +71,30 @@
 
 **Meeting Activity (Past 7 Days):**
 
-- 2026-02-12T21:20:21Z: Meridian Health — MSA Review Call (3 attendees)
+- 2026-02-14T16:25:19Z: Meridian Health — MSA Review Call (3 attendees)
 
-- 2026-02-16T21:20:21Z: Meridian Health — Compliance Intro (3 attendees)
+- 2026-02-18T16:25:19Z: Meridian Health — Compliance Intro (3 attendees)
+
+
+
+**Gong Calls (Past 7 Days):**
+
+- 2026-02-14T16:25:19Z: Meridian Health — MSA Negotiation (45 min) — [Recording](https://app.gong.io/call/call-001)
+
+
+
+
+**Email Threads (Past 7 Days):**
+
+- 2026-02-17 16:25:19: Re: MSA — Data Residency Addendum — Our legal team added two redlines around section 7 and the data processing addendum. Can you review by Thursday?
 
 
 
 **Recent Notes:**
 
-- 2026-02-15T21:20:21Z: Rachel confirmed board approved the budget. Legal is reviewing our MSA — she expects redlines back by EOW. She flagged data residency requirements for patient data.
+- 2026-02-17T16:25:19Z: Rachel confirmed board approved the budget. Legal is reviewing our MSA — she expects redlines back by EOW. She flagged data residency requirements for patient data.
 
-- 2026-02-12T21:20:21Z: Call with David Chen (IT). He's aligned on the technical architecture. Wants a migration plan before signing. Offered to connect us with their compliance officer.
+- 2026-02-14T16:25:19Z: Call with David Chen (IT). He's aligned on the technical architecture. Wants a migration plan before signing. Offered to connect us with their compliance officer.
 
 
 
@@ -107,7 +120,7 @@
 
 ### 2. Apex Manufacturing — Pilot Program — $72,000
 **Stage:** Presentation Scheduled (60% probability)
-**Close Date:** 2026-03-19T21:20:21Z
+**Close Date:** 2026-03-21T16:25:19Z
 
 **Key Contacts:**
 
@@ -119,13 +132,26 @@
 
 **Meeting Activity (Past 7 Days):**
 
-- 2026-02-13T21:20:21Z: Apex Mfg — Pre-Demo Alignment (2 attendees)
+- 2026-02-15T16:25:19Z: Apex Mfg — Pre-Demo Alignment (2 attendees)
+
+
+
+**Gong Calls (Past 7 Days):**
+
+- 2026-02-15T16:25:19Z: Apex Mfg — Demo Prep (30 min) — [Recording](https://app.gong.io/call/call-002)
+
+
+
+
+**Email Threads (Past 7 Days):**
+
+- 2026-02-16 16:25:19: Thursday Demo Attendees Confirmed — Marcus and the three plant managers will all be on the call. Please send a calendar invite to sarah.patel@apexmfg.com.
 
 
 
 **Recent Notes:**
 
-- 2026-02-14T21:20:21Z: Marcus mentioned LegacyCorp gave them a lower quote. Need to emphasize our integration advantage and ROI timeline in the demo.
+- 2026-02-16T16:25:19Z: Marcus mentioned LegacyCorp gave them a lower quote. Need to emphasize our integration advantage and ROI timeline in the demo.
 
 
 
@@ -149,7 +175,7 @@
 
 ### 3. TerraFin Capital — Analytics Suite — $54,000
 **Stage:** Qualified to Buy (40% probability)
-**Close Date:** 2026-04-03T21:20:21Z
+**Close Date:** 2026-04-05T16:25:19Z
 
 **Key Contacts:**
 
@@ -160,6 +186,14 @@
 **Meeting Activity (Past 7 Days):**
 
 _No meetings this week._
+
+**Gong Calls (Past 7 Days):**
+
+_No Gong calls recorded this week._
+
+**Email Threads (Past 7 Days):**
+
+_No email threads found._
 
 **Recent Notes:**
 
@@ -173,7 +207,7 @@ _No recent notes._
 
 **Recommended Next Actions:**
 
-- No meetings this week — schedule a touchpoint ASAP
+- No meetings or calls this week — schedule a touchpoint ASAP
 
 - Validate BANT criteria (Budget, Authority, Need, Timeline)
 
@@ -189,7 +223,7 @@ _No recent notes._
 
 ### 4. Brightline Education — Classroom Tools — $38,000
 **Stage:** Appointment Scheduled (20% probability)
-**Close Date:** 2026-04-18T21:20:21Z
+**Close Date:** 2026-04-20T16:25:19Z
 
 **Key Contacts:**
 
@@ -201,6 +235,14 @@ _No recent notes._
 
 _No meetings this week._
 
+**Gong Calls (Past 7 Days):**
+
+_No Gong calls recorded this week._
+
+**Email Threads (Past 7 Days):**
+
+_No email threads found._
+
 **Recent Notes:**
 
 _No recent notes._
@@ -211,7 +253,7 @@ _No additional context found._
 
 **Recommended Next Actions:**
 
-- No meetings this week — schedule a touchpoint ASAP
+- No meetings or calls this week — schedule a touchpoint ASAP
 
 - Confirm meeting is booked with decision-maker
 
@@ -227,7 +269,7 @@ _No additional context found._
 
 ### 5. NovaTech Solutions — API Integration — $96,000
 **Stage:** Contract Sent (90% probability)
-**Close Date:** 2026-02-24T21:20:21Z
+**Close Date:** 2026-02-26T16:25:19Z
 
 **Key Contacts:**
 
@@ -239,13 +281,26 @@ _No additional context found._
 
 **Meeting Activity (Past 7 Days):**
 
-- 2026-02-14T21:20:21Z: NovaTech — Contract Follow-up (2 attendees)
+- 2026-02-16T16:25:19Z: NovaTech — Contract Follow-up (2 attendees)
+
+
+
+**Gong Calls (Past 7 Days):**
+
+- 2026-02-16T16:25:19Z: NovaTech — Contract Check-in (15 min) — [Recording](https://app.gong.io/call/call-003)
+
+
+
+
+**Email Threads (Past 7 Days):**
+
+- 2026-02-18 16:25:19: Contract — Expected Signature Date — Amy is targeting EOW for signature. No issues found — just awaiting final sign-off from the CFO.
 
 
 
 **Recent Notes:**
 
-- 2026-02-13T21:20:21Z: Contract sent to Amy Liu on Monday. Kevin said he's pushing for signature by end of week. No legal concerns flagged so far.
+- 2026-02-15T16:25:19Z: Contract sent to Amy Liu on Monday. Kevin said he's pushing for signature by end of week. No legal concerns flagged so far.
 
 
 
@@ -272,15 +327,15 @@ _No additional context found._
 | Date | Meeting | Attendees |
 |------|---------|-----------|
 
-| 2026-02-12T21:20:21Z | Meridian Health — MSA Review Call | adam.delcarlo@company.com, rachel.morrison@meridianhealth.com, david.chen@meridianhealth.com |
+| 2026-02-14T16:25:19Z | Meridian Health — MSA Review Call | adam.delcarlo@company.com, rachel.morrison@meridianhealth.com, david.chen@meridianhealth.com |
 
-| 2026-02-13T21:20:21Z | Apex Mfg — Pre-Demo Alignment | adam.delcarlo@company.com, marcus.webb@apexmfg.com |
+| 2026-02-15T16:25:19Z | Apex Mfg — Pre-Demo Alignment | adam.delcarlo@company.com, marcus.webb@apexmfg.com |
 
-| 2026-02-14T21:20:21Z | NovaTech — Contract Follow-up | adam.delcarlo@company.com, kevin.okafor@novatech.io |
+| 2026-02-16T16:25:19Z | NovaTech — Contract Follow-up | adam.delcarlo@company.com, kevin.okafor@novatech.io |
 
-| 2026-02-15T21:20:21Z | Weekly Team Standup | adam.delcarlo@company.com, manager@company.com |
+| 2026-02-17T16:25:19Z | Weekly Team Standup | adam.delcarlo@company.com, manager@company.com |
 
-| 2026-02-16T21:20:21Z | Meridian Health — Compliance Intro | adam.delcarlo@company.com, david.chen@meridianhealth.com, compliance@meridianhealth.com |
+| 2026-02-18T16:25:19Z | Meridian Health — Compliance Intro | adam.delcarlo@company.com, david.chen@meridianhealth.com, compliance@meridianhealth.com |
 
 
 

@@ -61,6 +61,19 @@ _No new opportunities created this week._
 {% endfor %}
 {% if not briefing.meetings %}_No meetings this week._{% endif %}
 
+**Gong Calls (Past 7 Days):**
+{% for call in briefing.gong_calls %}
+- {{ call.started }}: {{ call.title }} ({{ (call.duration_seconds / 60) | int }} min){% if call.url %} — [Recording]({{ call.url }}){% endif %}
+
+{% endfor %}
+{% if not briefing.gong_calls %}_No Gong calls recorded this week._{% endif %}
+
+**Email Threads (Past 7 Days):**
+{% for thread in briefing.email_threads %}
+- {{ thread.date }}: {{ thread.subject }} — {{ thread.snippet | truncate(120) }}
+{% endfor %}
+{% if not briefing.email_threads %}_No email threads found._{% endif %}
+
 **Recent Notes:**
 {% for note in briefing.notes %}
 - {{ note.created }}: {{ note.body | truncate(200) }}

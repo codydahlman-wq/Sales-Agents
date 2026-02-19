@@ -229,6 +229,36 @@ MEETINGS_PAST_WEEK = [
     },
 ]
 
+GONG_CALLS = {
+    "deal-001": [
+        {"id": "call-001", "title": "Meridian Health — MSA Negotiation", "started": _date(-5), "duration_seconds": 2700, "direction": "OUTBOUND", "parties": [{"name": "Adam Del Carlo", "email": "adam.delcarlo@company.com", "affiliation": "Internal"}, {"name": "Rachel Morrison", "email": "rachel.morrison@meridianhealth.com", "affiliation": "External"}], "url": "https://app.gong.io/call/call-001"},
+    ],
+    "deal-002": [
+        {"id": "call-002", "title": "Apex Mfg — Demo Prep", "started": _date(-4), "duration_seconds": 1800, "direction": "OUTBOUND", "parties": [{"name": "Adam Del Carlo", "email": "adam.delcarlo@company.com", "affiliation": "Internal"}, {"name": "Marcus Webb", "email": "marcus.webb@apexmfg.com", "affiliation": "External"}], "url": "https://app.gong.io/call/call-002"},
+    ],
+    "deal-003": [],
+    "deal-004": [],
+    "deal-005": [
+        {"id": "call-003", "title": "NovaTech — Contract Check-in", "started": _date(-3), "duration_seconds": 900, "direction": "INBOUND", "parties": [{"name": "Adam Del Carlo", "email": "adam.delcarlo@company.com", "affiliation": "Internal"}, {"name": "Kevin Okafor", "email": "kevin.okafor@novatech.io", "affiliation": "External"}], "url": "https://app.gong.io/call/call-003"},
+    ],
+    "deal-006": [],
+}
+
+GMAIL_THREADS = {
+    "deal-001": [
+        {"id": "thread-001", "subject": "Re: MSA — Data Residency Addendum", "from": "rachel.morrison@meridianhealth.com", "to": "adam.delcarlo@company.com", "date": _date(-2).replace("T", " ").replace("Z", ""), "message_count": 4, "snippet": "Our legal team added two redlines around section 7 and the data processing addendum. Can you review by Thursday?"},
+    ],
+    "deal-002": [
+        {"id": "thread-002", "subject": "Thursday Demo Attendees Confirmed", "from": "sarah.patel@apexmfg.com", "to": "adam.delcarlo@company.com", "date": _date(-3).replace("T", " ").replace("Z", ""), "message_count": 2, "snippet": "Marcus and the three plant managers will all be on the call. Please send a calendar invite to sarah.patel@apexmfg.com."},
+    ],
+    "deal-003": [],
+    "deal-004": [],
+    "deal-005": [
+        {"id": "thread-003", "subject": "Contract — Expected Signature Date", "from": "kevin.okafor@novatech.io", "to": "adam.delcarlo@company.com", "date": _date(-1).replace("T", " ").replace("Z", ""), "message_count": 3, "snippet": "Amy is targeting EOW for signature. No issues found — just awaiting final sign-off from the CFO."},
+    ],
+    "deal-006": [],
+}
+
 GLEAN_RESULTS = {
     "deal-001": [
         {"title": "Meridian Health — Account Plan Q1", "url": "https://docs.google.com/document/d/meridian-plan", "snippet": "Strategic account plan outlining expansion path from 12 clinics to full network of 34 locations...", "source": "Google Drive", "author": "Adam Del Carlo", "updated": _date(-10)},
