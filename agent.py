@@ -53,17 +53,24 @@ DEFAULT_ACTIONS = [
 
 class WeeklyAEPrepAgent:
     """Collects data from HubSpot, Google Calendar, Gmail, Gong, Glean, and
-    publishes a Slack canvas with a structured 1:1 prep briefing."""
+    publishes a Slack canvas or sends an email with a structured 1:1 prep briefing."""
 
-    def __init__(self, ae_name: str, hubspot_owner_id: str, slack_channel_id: str):
+    def __init__(
+        self,
+        ae_name: str,
+        hubspot_owner_id: str,
+        slack_channel_id: str | None = None,
+        email_recipient: str | None = None,
+    ):
         self.ae_name = ae_name
         self.hubspot_owner_id = hubspot_owner_id
         self.slack_channel_id = slack_channel_id
+        self.email_recipient = email_recipient
 
         self.hubspot = HubSpotClient()
         self.calendar = GoogleCalendarClient()
         self.glean = GleanClient()
-        self.slack = SlackClient()
+        self.slack = SlackClient() if slack_channel_id else None
 
         # Optional integrations — gracefully disabled if credentials are absent.
         try:
@@ -109,9 +116,8 @@ class WeeklyAEPrepAgent:
         for deal in new_deals:
             deal["stage_label"] = pipeline_stages.get(deal["stage"], {}).get("label", deal["stage"])
 
-        # 6. Render the canvas markdown
-        template = self.jinja.get_template("weekly_prep.md.j2")
-        canvas_md = template.render(
+        # Shared template context
+        template_ctx = dict(
             ae_name=self.ae_name,
             week_of=datetime.utcnow().strftime("%B %d, %Y"),
             generated_at=datetime.utcnow().strftime("%Y-%m-%d %H:%M UTC"),
@@ -125,19 +131,27 @@ class WeeklyAEPrepAgent:
             avg_probability=avg_prob,
         )
 
-        # 7. Publish to Slack
-        canvas_title = f"1:1 Prep — {self.ae_name} — Week of {datetime.utcnow().strftime('%b %d')}"
-        result = self.slack.create_canvas(self.slack_channel_id, canvas_title, canvas_md)
+        delivery: dict = {}
 
-        if result.get("ok"):
-            logger.info("Canvas created: %s", result["canvas_id"])
-            self.slack.post_message(
-                self.slack_channel_id,
-                f":clipboard: Weekly 1:1 prep for *{self.ae_name}* is ready! Check the canvas above.",
-            )
-        else:
-            logger.warning("Canvas creation failed (%s), falling back to message", result.get("error"))
-            self.slack.post_message(self.slack_channel_id, canvas_md)
+        # 6a. Email delivery
+        if self.email_recipient:
+            delivery["email"] = self._deliver_email(template_ctx)
+
+        # 6b. Slack canvas delivery
+        if self.slack_channel_id and self.slack:
+            canvas_md = self.jinja.get_template("weekly_prep.md.j2").render(**template_ctx)
+            canvas_title = f"1:1 Prep — {self.ae_name} — Week of {datetime.utcnow().strftime('%b %d')}"
+            canvas_result = self.slack.create_canvas(self.slack_channel_id, canvas_title, canvas_md)
+            if canvas_result.get("ok"):
+                logger.info("Canvas created: %s", canvas_result["canvas_id"])
+                self.slack.post_message(
+                    self.slack_channel_id,
+                    f":clipboard: Weekly 1:1 prep for *{self.ae_name}* is ready! Check the canvas above.",
+                )
+            else:
+                logger.warning("Canvas creation failed (%s), falling back to message", canvas_result.get("error"))
+                self.slack.post_message(self.slack_channel_id, canvas_md)
+            delivery["slack"] = canvas_result
 
         return {
             "ae_name": self.ae_name,
@@ -145,8 +159,30 @@ class WeeklyAEPrepAgent:
             "new_deals": len(new_deals),
             "meetings": len(meetings),
             "briefings": len(deal_briefings),
-            "canvas_result": result,
+            "delivery": delivery,
         }
+
+    def _deliver_email(self, template_ctx: dict) -> dict:
+        """Render HTML email and send via Gmail."""
+        if self.gmail is None:
+            logger.error("Email delivery requested but Gmail client unavailable")
+            return {"ok": False, "error": "gmail_unavailable"}
+        try:
+            html_body = self.jinja.get_template("weekly_prep_email.html.j2").render(**template_ctx)
+            subject = (
+                f"1:1 Prep — {self.ae_name} — Week of "
+                f"{datetime.utcnow().strftime('%b %d, %Y')}"
+            )
+            result = self.gmail.send_email(
+                to=self.email_recipient,
+                subject=subject,
+                body_html=html_body,
+            )
+            logger.info("Email sent to %s (message id: %s)", self.email_recipient, result.get("id"))
+            return {"ok": True, "message_id": result.get("id"), "to": self.email_recipient}
+        except Exception as e:
+            logger.error("Failed to send email: %s", e)
+            return {"ok": False, "error": str(e)}
 
     # --- Data fetching ---
 

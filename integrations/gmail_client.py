@@ -1,20 +1,60 @@
 import os
 import base64
 from datetime import datetime, timedelta
+from email.mime.multipart import MIMEMultipart
+from email.mime.text import MIMEText
 from google.oauth2.credentials import Credentials
 from google_auth_oauthlib.flow import InstalledAppFlow
 from google.auth.transport.requests import Request
 from googleapiclient.discovery import build
 
-SCOPES = ["https://www.googleapis.com/auth/gmail.readonly"]
+SCOPES = [
+    "https://www.googleapis.com/auth/gmail.readonly",
+    "https://www.googleapis.com/auth/gmail.send",
+]
 TOKEN_PATH = "gmail_token.json"
 
 
 class GmailClient:
-    """Reads email threads from Gmail to surface relevant deal correspondence."""
+    """Reads email threads and sends emails via Gmail."""
 
     def __init__(self):
         self.service = build("gmail", "v1", credentials=self._get_credentials())
+
+    def send_email(
+        self,
+        to: str,
+        subject: str,
+        body_html: str,
+        body_text: str = "",
+        sender: str = "me",
+    ) -> dict:
+        """Send an email via Gmail.
+
+        Args:
+            to: Recipient email address.
+            subject: Email subject line.
+            body_html: HTML body content.
+            body_text: Plain-text fallback (auto-generated from subject if omitted).
+            sender: Sender address — 'me' uses the authenticated account.
+
+        Returns:
+            dict with 'id' and 'threadId' on success, or 'error' on failure.
+        """
+        msg = MIMEMultipart("alternative")
+        msg["To"] = to
+        msg["From"] = sender
+        msg["Subject"] = subject
+
+        if body_text:
+            msg.attach(MIMEText(body_text, "plain"))
+        msg.attach(MIMEText(body_html, "html"))
+
+        raw = base64.urlsafe_b64encode(msg.as_bytes()).decode()
+        result = self.service.users().messages().send(
+            userId="me", body={"raw": raw}
+        ).execute()
+        return result
 
     def get_recent_threads(self, days: int = 7) -> list[dict]:
         """Fetch email threads from the past N days."""

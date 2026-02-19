@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Weekly 1:1 Prep: {{ ae_name }}</title>
+<style>
+  body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif; background: #f5f5f5; margin: 0; padding: 20px; color: #1a1a1a; }
+  .wrapper { max-width: 720px; margin: 0 auto; background: #ffffff; border-radius: 8px; overflow: hidden; box-shadow: 0 2px 8px rgba(0,0,0,0.08); }
+  .header { background: #1a1a2e; padding: 28px 32px; }
+  .header h1 { color: #ffffff; margin: 0 0 4px 0; font-size: 22px; font-weight: 600; }
+  .header p { color: #a0a8c0; margin: 0; font-size: 13px; }
+  .section { padding: 24px 32px; border-bottom: 1px solid #f0f0f0; }
+  .section:last-child { border-bottom: none; }
+  h2 { font-size: 15px; font-weight: 700; color: #1a1a2e; margin: 0 0 14px 0; text-transform: uppercase; letter-spacing: 0.05em; }
+  h3 { font-size: 15px; font-weight: 600; color: #1a1a1a; margin: 0 0 10px 0; }
+  table { width: 100%; border-collapse: collapse; font-size: 13px; }
+  th { background: #f7f8fa; text-align: left; padding: 8px 12px; font-weight: 600; color: #555; border-bottom: 2px solid #e8e8e8; }
+  td { padding: 8px 12px; border-bottom: 1px solid #f0f0f0; vertical-align: top; }
+  tr:last-child td { border-bottom: none; }
+  .badge { display: inline-block; padding: 2px 8px; border-radius: 12px; font-size: 11px; font-weight: 600; }
+  .badge-green  { background: #d4edda; color: #155724; }
+  .badge-blue   { background: #cce5ff; color: #004085; }
+  .badge-yellow { background: #fff3cd; color: #856404; }
+  .badge-orange { background: #ffe5cc; color: #7a3800; }
+  .badge-purple { background: #e8d5f5; color: #4b0082; }
+  .deal-card { background: #fafafa; border: 1px solid #e8e8e8; border-radius: 6px; padding: 16px; margin-bottom: 16px; }
+  .deal-card:last-child { margin-bottom: 0; }
+  .deal-header { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 10px; }
+  .deal-title { font-size: 14px; font-weight: 600; color: #1a1a1a; }
+  .deal-amount { font-size: 18px; font-weight: 700; color: #1a1a2e; }
+  .deal-meta { font-size: 12px; color: #777; margin-bottom: 10px; }
+  .deal-section-label { font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em; color: #999; margin: 10px 0 4px 0; }
+  .action-item { display: flex; align-items: flex-start; gap: 8px; padding: 4px 0; font-size: 13px; }
+  .action-item::before { content: "☐"; color: #1a1a2e; font-size: 14px; flex-shrink: 0; }
+  .activity-item { font-size: 13px; padding: 3px 0; color: #333; }
+  .activity-item a { color: #0066cc; text-decoration: none; }
+  .note-item { font-size: 12px; padding: 4px 0; color: #555; border-left: 3px solid #e0e0e0; padding-left: 8px; margin: 4px 0; }
+  .empty-state { color: #aaa; font-size: 12px; font-style: italic; }
+  .metric-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+  .metric-box { background: #f7f8fa; border-radius: 6px; padding: 12px 14px; }
+  .metric-label { font-size: 11px; color: #888; text-transform: uppercase; letter-spacing: 0.04em; margin-bottom: 2px; }
+  .metric-value { font-size: 20px; font-weight: 700; color: #1a1a2e; }
+  .footer { background: #f7f8fa; padding: 16px 32px; text-align: center; }
+  .footer p { font-size: 11px; color: #aaa; margin: 0; }
+  .prob-high   { color: #155724; font-weight: 600; }
+  .prob-med    { color: #856404; font-weight: 600; }
+  .prob-low    { color: #721c24; font-weight: 600; }
+  .gong-link { font-size: 12px; color: #0066cc; text-decoration: none; }
+</style>
+</head>
+<body>
+<div class="wrapper">
+
+  <!-- Header -->
+  <div class="header">
+    <h1>Weekly 1:1 Prep: {{ ae_name }}</h1>
+    <p>Week of {{ week_of }} &nbsp;·&nbsp; Generated {{ generated_at }}</p>
+  </div>
+
+  <!-- Pipeline Snapshot -->
+  <div class="section">
+    <h2>Pipeline Snapshot</h2>
+    <div class="metric-grid">
+      <div class="metric-box">
+        <div class="metric-label">Open Deals</div>
+        <div class="metric-value">{{ open_deals | length }}</div>
+      </div>
+      <div class="metric-box">
+        <div class="metric-label">Total Pipeline</div>
+        <div class="metric-value">${{ total_pipeline_value }}</div>
+      </div>
+      <div class="metric-box">
+        <div class="metric-label">Avg Probability</div>
+        <div class="metric-value">{{ avg_probability }}%</div>
+      </div>
+      <div class="metric-box">
+        <div class="metric-label">New This Week</div>
+        <div class="metric-value">{{ new_deals | length }}</div>
+      </div>
+      <div class="metric-box">
+        <div class="metric-label">Meetings</div>
+        <div class="metric-value">{{ meetings_past_week | length }}</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Suggested Agenda -->
+  <div class="section">
+    <h2>Suggested 30-Minute Agenda</h2>
+    <table>
+      <thead><tr><th style="width:90px">Time</th><th>Topic</th><th>Notes</th></tr></thead>
+      <tbody>
+        <tr><td>0:00–0:03</td><td><strong>Check-in</strong></td><td>Quick wins, blockers, energy level</td></tr>
+        {% for item in agenda_items %}
+        <tr><td>{{ item.time }}</td><td><strong>{{ item.topic }}</strong></td><td>{{ item.notes }}</td></tr>
+        {% endfor %}
+        <tr><td>{{ closing_time }}</td><td><strong>Action items &amp; wrap-up</strong></td><td>Confirm next steps and owners</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  {% if new_deals %}
+  <!-- New Opportunities -->
+  <div class="section">
+    <h2>New Opportunities This Week</h2>
+    {% for deal in new_deals %}
+    <div class="deal-card">
+      <div class="deal-title">{{ deal.name }}</div>
+      <div class="deal-meta">${{ deal.amount }} &nbsp;·&nbsp; {{ deal.stage_label }} &nbsp;·&nbsp; Created {{ deal.created }}</div>
+      {% if deal.description %}<div style="font-size:13px;color:#444">{{ deal.description }}</div>{% endif %}
+    </div>
+    {% endfor %}
+  </div>
+  {% endif %}
+
+  <!-- Deal Briefings -->
+  <div class="section">
+    <h2>Deal-by-Deal Briefings</h2>
+    {% for briefing in deal_briefings %}
+    <div class="deal-card">
+      <div class="deal-header">
+        <div>
+          <div class="deal-title">{{ loop.index }}. {{ briefing.deal_name }}</div>
+          <div class="deal-meta">
+            {% set prob = briefing.stage_probability | string %}
+            <span class="{% if prob | int >= 70 %}prob-high{% elif prob | int >= 40 %}prob-med{% else %}prob-low{% endif %}">{{ prob }}% probability</span>
+            &nbsp;·&nbsp; {{ briefing.stage_label }}
+            {% if briefing.close_date %}&nbsp;·&nbsp; Close {{ briefing.close_date[:10] }}{% endif %}
+          </div>
+        </div>
+        <div class="deal-amount">${{ briefing.amount }}</div>
+      </div>
+
+      {% if briefing.next_step %}
+      <div class="deal-meta"><strong>Next Step:</strong> {{ briefing.next_step }}</div>
+      {% endif %}
+
+      <!-- Contacts -->
+      {% if briefing.contacts %}
+      <div class="deal-section-label">Contacts</div>
+      {% for c in briefing.contacts %}
+      <div class="activity-item">{{ c.name }}{% if c.title %} — {{ c.title }}{% endif %} &lt;<a href="mailto:{{ c.email }}">{{ c.email }}</a>&gt;</div>
+      {% endfor %}
+      {% endif %}
+
+      <!-- Meetings -->
+      <div class="deal-section-label">Meetings (Past 7 Days)</div>
+      {% if briefing.meetings %}
+        {% for m in briefing.meetings %}
+        <div class="activity-item">{{ m.start[:10] }}: {{ m.summary }} ({{ m.attendees | length }} attendees)</div>
+        {% endfor %}
+      {% else %}
+        <div class="empty-state">No meetings this week.</div>
+      {% endif %}
+
+      <!-- Gong Calls -->
+      <div class="deal-section-label">Gong Calls (Past 7 Days)</div>
+      {% if briefing.gong_calls %}
+        {% for call in briefing.gong_calls %}
+        <div class="activity-item">
+          {{ call.started[:10] }}: {{ call.title }} ({{ (call.duration_seconds / 60) | int }} min)
+          {% if call.url %}&nbsp;<a href="{{ call.url }}" class="gong-link">▶ Recording</a>{% endif %}
+        </div>
+        {% endfor %}
+      {% else %}
+        <div class="empty-state">No Gong calls recorded this week.</div>
+      {% endif %}
+
+      <!-- Email Threads -->
+      <div class="deal-section-label">Email Threads (Past 7 Days)</div>
+      {% if briefing.email_threads %}
+        {% for t in briefing.email_threads %}
+        <div class="activity-item">{{ t.date }}: <strong>{{ t.subject }}</strong> — {{ t.snippet[:120] }}</div>
+        {% endfor %}
+      {% else %}
+        <div class="empty-state">No email threads found.</div>
+      {% endif %}
+
+      <!-- CRM Notes -->
+      <div class="deal-section-label">Recent CRM Notes</div>
+      {% if briefing.notes %}
+        {% for note in briefing.notes %}
+        <div class="note-item">{{ note.created[:10] }}: {{ note.body[:200] }}</div>
+        {% endfor %}
+      {% else %}
+        <div class="empty-state">No recent notes.</div>
+      {% endif %}
+
+      <!-- Glean -->
+      {% if briefing.glean_results %}
+      <div class="deal-section-label">Glean Intel</div>
+        {% for item in briefing.glean_results %}
+        <div class="activity-item"><a href="{{ item.url }}">{{ item.title }}</a> — {{ item.snippet[:150] }}</div>
+        {% endfor %}
+      {% endif %}
+
+      <!-- Actions -->
+      <div class="deal-section-label">Recommended Next Actions</div>
+      {% for action in briefing.recommended_actions %}
+      <div class="action-item">{{ action }}</div>
+      {% endfor %}
+    </div>
+    {% endfor %}
+  </div>
+
+  <!-- Footer -->
+  <div class="footer">
+    <p>Generated by Weekly AE Prep Agent &nbsp;·&nbsp; {{ generated_at }}</p>
+  </div>
+
+</div>
+</body>
+</html>
