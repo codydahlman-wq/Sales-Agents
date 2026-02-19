@@ -1,5 +1,5 @@
 # Weekly 1:1 Prep: Marcus Johnson
-**Week of February 19, 2026** | Generated 2026-02-19 16:41 UTC
+**Week of February 19, 2026** | Generated 2026-02-19 16:48 UTC
 
 ---
 
@@ -41,7 +41,7 @@
 ### Greenfield Media — Content Platform
 - **Amount:** $32000
 - **Stage:** Appointment Scheduled
-- **Created:** 2026-02-16T16:41:42Z
+- **Created:** 2026-02-16T16:48:31Z
 - **Description:** Content management platform.
 
 
@@ -52,7 +52,7 @@
 
 
 ### 1. Pinnacle Insurance — Claims Automation — $210,000
-**Stage:** Contract Sent (90% probability) | **Close Date:** 2026-02-24T16:41:42Z
+**Stage:** Contract Sent (90% probability) | **Close Date:** 2026-02-24T16:48:31Z
 **Next Step:** Awaiting CEO signature
 
 **Key Contacts:**
@@ -65,26 +65,26 @@
 
 **Meeting Activity (Past 7 Days):**
 
-- 2026-02-17T16:41:42Z: Pinnacle Insurance — Pre-Close Call (2 attendees)
+- 2026-02-17T16:48:31Z: Pinnacle Insurance — Pre-Close Call (2 attendees)
 
 
 
 **Gong Calls (Past 7 Days):**
 
-- 2026-02-17T16:41:42Z: Pinnacle — Pre-Close Executive Call (20 min) — [Recording](https://app.gong.io/call/call-m01)
+- 2026-02-17T16:48:31Z: Pinnacle — Pre-Close Executive Call (20 min) — [Recording](https://app.gong.io/call/call-m01)
 
 
 
 
 **Email Threads (Past 7 Days):**
 
-- 2026-02-18 16:41:42: Signature Process — Thursday Plan — My EA will coordinate the DocuSign envelope. Please resend to legal@pinnacleins.com as well.
+- 2026-02-18 16:48:31: Signature Process — Thursday Plan — My EA will coordinate the DocuSign envelope. Please resend to legal@pinnacleins.com as well.
 
 
 
 **Recent CRM Notes:**
 
-- 2026-02-18T16:41:42Z: Patricia's EA confirmed she's signing Thursday. Omar wants onboarding call scheduled for Week 1 post-signature.
+- 2026-02-18T16:48:31Z: Patricia's EA confirmed she's signing Thursday. Omar wants onboarding call scheduled for Week 1 post-signature.
 
 
 
@@ -107,7 +107,7 @@
 
 
 ### 2. UrbanFlow Logistics — Route Optimization — $66,000
-**Stage:** Qualified to Buy (40% probability) | **Close Date:** 2026-03-31T16:41:42Z
+**Stage:** Qualified to Buy (40% probability) | **Close Date:** 2026-03-31T16:48:31Z
 **Next Step:** Get buy-in from COO
 
 **Key Contacts:**
@@ -157,7 +157,7 @@ _No recent notes — remind AE to log activity._
 
 
 ### 3. Greenfield Media — Content Platform — $32,000
-**Stage:** Appointment Scheduled (20% probability) | **Close Date:** 2026-04-25T16:41:42Z
+**Stage:** Appointment Scheduled (20% probability) | **Close Date:** 2026-04-25T16:48:31Z
 **Next Step:** Intro call Friday
 
 **Key Contacts:**
@@ -207,11 +207,11 @@ _No additional context found._
 | Date | Meeting | Attendees |
 |------|---------|-----------|
 
-| 2026-02-17T16:41:42Z | Pinnacle Insurance — Pre-Close Call | marcus.johnson@company.com, p.lane@pinnacleins.com |
+| 2026-02-17T16:48:31Z | Pinnacle Insurance — Pre-Close Call | marcus.johnson@company.com, p.lane@pinnacleins.com |
 
-| 2026-02-18T16:41:42Z | 1:1 — Marcus Johnson | jordan.hayes@company.com, marcus.johnson@company.com |
+| 2026-02-18T16:48:31Z | 1:1 — Marcus Johnson | jordan.hayes@company.com, marcus.johnson@company.com |
 
-| 2026-02-17T16:41:42Z | West Region Team Sync | jordan.hayes@company.com, adam.delcarlo@company.com, priya.sharma@company.com, marcus.johnson@company.com |
+| 2026-02-17T16:48:31Z | West Region Team Sync | jordan.hayes@company.com, adam.delcarlo@company.com, priya.sharma@company.com, marcus.johnson@company.com |
 
 
 

@@ -1,5 +1,5 @@
 # Weekly 1:1 Prep: Adam Del Carlo
-**Week of February 19, 2026** | Generated 2026-02-19 16:41 UTC
+**Week of February 19, 2026** | Generated 2026-02-19 16:48 UTC
 
 ---
 
@@ -41,7 +41,7 @@
 ### Brightline Education — Classroom Tools
 - **Amount:** $38000
 - **Stage:** Appointment Scheduled
-- **Created:** 2026-02-14T16:41:42Z
+- **Created:** 2026-02-14T16:48:31Z
 - **Description:** K-12 district, 450 teachers.
 
 
@@ -52,7 +52,7 @@
 
 
 ### 1. Meridian Health Systems — Enterprise Platform — $185,000
-**Stage:** Decision Maker Bought-In (80% probability) | **Close Date:** 2026-03-09T16:41:42Z
+**Stage:** Decision Maker Bought-In (80% probability) | **Close Date:** 2026-03-09T16:48:31Z
 **Next Step:** Legal review of MSA
 
 **Key Contacts:**
@@ -65,26 +65,26 @@
 
 **Meeting Activity (Past 7 Days):**
 
-- 2026-02-14T16:41:42Z: Meridian Health — MSA Review (3 attendees)
+- 2026-02-14T16:48:31Z: Meridian Health — MSA Review (3 attendees)
 
 
 
 **Gong Calls (Past 7 Days):**
 
-- 2026-02-14T16:41:42Z: Meridian — MSA Negotiation (45 min) — [Recording](https://app.gong.io/call/call-001)
+- 2026-02-14T16:48:31Z: Meridian — MSA Negotiation (45 min) — [Recording](https://app.gong.io/call/call-001)
 
 
 
 
 **Email Threads (Past 7 Days):**
 
-- 2026-02-17 16:41:42: Re: MSA — Data Residency Addendum — Legal added two redlines around section 7 and the data processing addendum.
+- 2026-02-17 16:48:31: Re: MSA — Data Residency Addendum — Legal added two redlines around section 7 and the data processing addendum.
 
 
 
 **Recent CRM Notes:**
 
-- 2026-02-17T16:41:42Z: Rachel confirmed board approved budget. Legal reviewing MSA — redlines expected EOW. Data residency concern raised.
+- 2026-02-17T16:48:31Z: Rachel confirmed board approved budget. Legal reviewing MSA — redlines expected EOW. Data residency concern raised.
 
 
 
@@ -107,7 +107,7 @@
 
 
 ### 2. Apex Manufacturing — Pilot Program — $72,000
-**Stage:** Presentation Scheduled (60% probability) | **Close Date:** 2026-03-21T16:41:42Z
+**Stage:** Presentation Scheduled (60% probability) | **Close Date:** 2026-03-21T16:48:31Z
 **Next Step:** Demo with plant managers Thursday
 
 **Key Contacts:**
@@ -124,20 +124,20 @@ _No meetings this week._
 
 **Gong Calls (Past 7 Days):**
 
-- 2026-02-15T16:41:42Z: Apex — Demo Prep (30 min) — [Recording](https://app.gong.io/call/call-002)
+- 2026-02-15T16:48:31Z: Apex — Demo Prep (30 min) — [Recording](https://app.gong.io/call/call-002)
 
 
 
 
 **Email Threads (Past 7 Days):**
 
-- 2026-02-16 16:41:42: Thursday Demo Attendees — Marcus and three plant managers will join. Please send a calendar invite.
+- 2026-02-16 16:48:31: Thursday Demo Attendees — Marcus and three plant managers will join. Please send a calendar invite.
 
 
 
 **Recent CRM Notes:**
 
-- 2026-02-16T16:41:42Z: Marcus flagged LegacyCorp gave lower quote. Need to emphasize integration advantage in demo.
+- 2026-02-16T16:48:31Z: Marcus flagged LegacyCorp gave lower quote. Need to emphasize integration advantage in demo.
 
 
 
@@ -160,7 +160,7 @@ _No meetings this week._
 
 
 ### 3. NovaTech Solutions — API Integration — $96,000
-**Stage:** Contract Sent (90% probability) | **Close Date:** 2026-02-26T16:41:42Z
+**Stage:** Contract Sent (90% probability) | **Close Date:** 2026-02-26T16:48:31Z
 **Next Step:** Awaiting signed contract
 
 **Key Contacts:**
@@ -181,13 +181,13 @@ _No Gong calls recorded this week._
 
 **Email Threads (Past 7 Days):**
 
-- 2026-02-18 16:41:42: Contract — Signature Timeline — Amy targets EOW for signature. CFO sign-off expected tomorrow.
+- 2026-02-18 16:48:31: Contract — Signature Timeline — Amy targets EOW for signature. CFO sign-off expected tomorrow.
 
 
 
 **Recent CRM Notes:**
 
-- 2026-02-15T16:41:42Z: Contract sent to Amy. Kevin pushing for signature by EOW.
+- 2026-02-15T16:48:31Z: Contract sent to Amy. Kevin pushing for signature by EOW.
 
 
 
@@ -214,11 +214,11 @@ _No additional context found._
 | Date | Meeting | Attendees |
 |------|---------|-----------|
 
-| 2026-02-14T16:41:42Z | Meridian Health — MSA Review | adam.delcarlo@company.com, rachel.morrison@meridianhealth.com, jordan.hayes@company.com |
+| 2026-02-14T16:48:31Z | Meridian Health — MSA Review | adam.delcarlo@company.com, rachel.morrison@meridianhealth.com, jordan.hayes@company.com |
 
-| 2026-02-15T16:41:42Z | 1:1 — Adam Del Carlo | jordan.hayes@company.com, adam.delcarlo@company.com |
+| 2026-02-15T16:48:31Z | 1:1 — Adam Del Carlo | jordan.hayes@company.com, adam.delcarlo@company.com |
 
-| 2026-02-17T16:41:42Z | West Region Team Sync | jordan.hayes@company.com, adam.delcarlo@company.com, priya.sharma@company.com, marcus.johnson@company.com |
+| 2026-02-17T16:48:31Z | West Region Team Sync | jordan.hayes@company.com, adam.delcarlo@company.com, priya.sharma@company.com, marcus.johnson@company.com |
 
 
 

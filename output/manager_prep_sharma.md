@@ -1,5 +1,5 @@
 # Weekly 1:1 Prep: Priya Sharma
-**Week of February 19, 2026** | Generated 2026-02-19 16:41 UTC
+**Week of February 19, 2026** | Generated 2026-02-19 16:48 UTC
 
 ---
 
@@ -41,7 +41,7 @@
 ### Sunrise Pharma — Compliance Module
 - **Amount:** $45000
 - **Stage:** Appointment Scheduled
-- **Created:** 2026-02-11T16:41:42Z
+- **Created:** 2026-02-11T16:48:31Z
 - **Description:** FDA compliance module.
 
 
@@ -52,7 +52,7 @@
 
 
 ### 1. CloudCore Inc — Security Suite — $128,000
-**Stage:** Qualified to Buy (40% probability) | **Close Date:** 2026-03-26T16:41:42Z
+**Stage:** Qualified to Buy (40% probability) | **Close Date:** 2026-03-26T16:48:31Z
 **Next Step:** Technical deep-dive with CISO
 
 **Key Contacts:**
@@ -65,26 +65,26 @@
 
 **Meeting Activity (Past 7 Days):**
 
-- 2026-02-13T16:41:42Z: CloudCore — CISO Discovery (2 attendees)
+- 2026-02-13T16:48:31Z: CloudCore — CISO Discovery (2 attendees)
 
 
 
 **Gong Calls (Past 7 Days):**
 
-- 2026-02-13T16:41:42Z: CloudCore — CISO Discovery (50 min) — [Recording](https://app.gong.io/call/call-p01)
+- 2026-02-13T16:48:31Z: CloudCore — CISO Discovery (50 min) — [Recording](https://app.gong.io/call/call-p01)
 
 
 
 
 **Email Threads (Past 7 Days):**
 
-- 2026-02-16 16:41:42: Re: Security Suite POC Scope — POC should cover identity management and SIEM integration. Can we target a 2-week timeline?
+- 2026-02-16 16:48:31: Re: Security Suite POC Scope — POC should cover identity management and SIEM integration. Can we target a 2-week timeline?
 
 
 
 **Recent CRM Notes:**
 
-- 2026-02-15T16:41:42Z: Anita confirmed they have $130K approved for security tooling. Tyler wants a POC before board sign-off.
+- 2026-02-15T16:48:31Z: Anita confirmed they have $130K approved for security tooling. Tyler wants a POC before board sign-off.
 
 
 
@@ -107,7 +107,7 @@
 
 
 ### 2. Delta Retail Group — Loyalty Platform — $95,000
-**Stage:** Presentation Scheduled (60% probability) | **Close Date:** 2026-03-16T16:41:42Z
+**Stage:** Presentation Scheduled (60% probability) | **Close Date:** 2026-03-16T16:48:31Z
 **Next Step:** Present loyalty ROI case study
 
 **Key Contacts:**
@@ -128,13 +128,13 @@ _No Gong calls recorded this week._
 
 **Email Threads (Past 7 Days):**
 
-- 2026-02-18 16:41:42: Loyalty Platform — Reference Customer Request — Can you connect us with a retail customer already using the platform? Sandra wants to hear a peer reference.
+- 2026-02-18 16:48:31: Loyalty Platform — Reference Customer Request — Can you connect us with a retail customer already using the platform? Sandra wants to hear a peer reference.
 
 
 
 **Recent CRM Notes:**
 
-- 2026-02-17T16:41:42Z: Sandra said previous vendor failed to deliver real-time analytics. That's our wedge. Brad pushing for Q1 launch.
+- 2026-02-17T16:48:31Z: Sandra said previous vendor failed to deliver real-time analytics. That's our wedge. Brad pushing for Q1 launch.
 
 
 
@@ -157,7 +157,7 @@ _No additional context found._
 
 
 ### 3. Sunrise Pharma — Compliance Module — $45,000
-**Stage:** Appointment Scheduled (20% probability) | **Close Date:** 2026-04-10T16:41:42Z
+**Stage:** Appointment Scheduled (20% probability) | **Close Date:** 2026-04-10T16:48:31Z
 **Next Step:** Discovery call booked
 
 **Key Contacts:**
@@ -207,11 +207,11 @@ _No additional context found._
 | Date | Meeting | Attendees |
 |------|---------|-----------|
 
-| 2026-02-13T16:41:42Z | CloudCore — CISO Discovery | priya.sharma@company.com, anita.rhodes@cloudcore.io |
+| 2026-02-13T16:48:31Z | CloudCore — CISO Discovery | priya.sharma@company.com, anita.rhodes@cloudcore.io |
 
-| 2026-02-16T16:41:42Z | 1:1 — Priya Sharma | jordan.hayes@company.com, priya.sharma@company.com |
+| 2026-02-16T16:48:31Z | 1:1 — Priya Sharma | jordan.hayes@company.com, priya.sharma@company.com |
 
-| 2026-02-17T16:41:42Z | West Region Team Sync | jordan.hayes@company.com, adam.delcarlo@company.com, priya.sharma@company.com, marcus.johnson@company.com |
+| 2026-02-17T16:48:31Z | West Region Team Sync | jordan.hayes@company.com, adam.delcarlo@company.com, priya.sharma@company.com, marcus.johnson@company.com |
 
 
 
