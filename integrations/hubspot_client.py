@@ -120,6 +120,57 @@ class HubSpotClient:
             for stage in response.stages
         }
 
+    def search_contact_by_email(self, email: str) -> dict | None:
+        """Look up a contact by email address and return their profile."""
+        try:
+            response = self.client.crm.contacts.search_api.do_search({
+                "filterGroups": [{
+                    "filters": [{"propertyName": "email", "operator": "EQ", "value": email}]
+                }],
+                "properties": [
+                    "firstname", "lastname", "email", "jobtitle", "company",
+                    "phone", "hs_lead_status", "lifecyclestage",
+                ],
+                "limit": 1,
+            })
+            if not response.results:
+                return None
+            contact = response.results[0]
+            props = contact.properties
+            return {
+                "id": contact.id,
+                "name": f"{props.get('firstname', '')} {props.get('lastname', '')}".strip(),
+                "email": props.get("email", ""),
+                "title": props.get("jobtitle", ""),
+                "company": props.get("company", ""),
+                "phone": props.get("phone", ""),
+                "lead_status": props.get("hs_lead_status", ""),
+                "lifecycle_stage": props.get("lifecyclestage", ""),
+            }
+        except Exception:
+            return None
+
+    def get_deals_for_contact(self, contact_id: str) -> list[dict]:
+        """Get open deals associated with a specific contact ID."""
+        try:
+            associations = self.client.crm.contacts.associations_api.get_all(
+                contact_id=contact_id, to_object_type="deals"
+            )
+        except Exception:
+            return []
+
+        deals = []
+        for assoc in associations.results[:10]:
+            try:
+                deal = self.client.crm.deals.basic_api.get_by_id(
+                    deal_id=assoc.id,
+                    properties=self.DEAL_PROPERTIES,
+                )
+                deals.append(self._format_deal(deal))
+            except Exception:
+                continue
+        return deals
+
     def _format_deal(self, deal) -> dict:
         props = deal.properties
         return {
